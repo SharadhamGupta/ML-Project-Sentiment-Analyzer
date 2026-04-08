@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentiment Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div id="toast-container" class="toast-container"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1>🧠 Sentiment Analyzer</h1>
+            <p>Analyze the mood of any comments instantly.</p>
+        </header>
+
+        <!-- Input Section -->
+        <section class="input-section glass-card">
+            <textarea id="input-comments" placeholder="Paste your comments here, one per line..."></textarea>
+            
+            <div class="controls">
+                <label class="toggle-group">
+                    <input type="checkbox" id="toggle-timestamps">
+                    Include timestamps (format: YYYY-MM-DD)
+                </label>
+                <button id="btn-analyze" class="btn-primary">
+                    <span class="spinner"></span>
+                    ✨ Analyze
+                </button>
+            </div>
+        </section>
+
+        <!-- Dashboard Section (Hidden until click) -->
+        <section id="dashboard" class="dashboard">
+            <!-- Stats -->
+            <div class="stats-grid">
+                <div class="glass-card stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-value" id="stat-total">0</div>
+                    <div class="stat-label">Total Comments</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon">😊</div>
+                    <div class="stat-value pos" id="stat-pos">0%</div>
+                    <div class="stat-label">Positive</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon">😐</div>
+                    <div class="stat-value neu" id="stat-neu">0%</div>
+                    <div class="stat-label">Neutral</div>
+                </div>
+                <div class="glass-card stat-card">
+                    <div class="stat-icon">😠</div>
+                    <div class="stat-value neg" id="stat-neg">0%</div>
+                    <div class="stat-label">Negative</div>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="glass-card table-container">
+                <table id="results-table">
+                    <thead>
+                        <tr>
+                            <th>Comment</th>
+                            <th>Sentiment</th>
+                            <th id="th-timestamp" style="display: none;">Timestamp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="results-body">
+                        <!-- Rows populated via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Visualizations -->
+            <div class="viz-section">
+                <div class="glass-card viz-card viz-pie">
+                    <h3>Sentiment Distribution</h3>
+                    <img id="img-pie" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Pie Chart">
+                </div>
+                
+                <div class="glass-card viz-card viz-word">
+                    <h3>Word Cloud</h3>
+                    <img id="img-word" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Word Cloud">
+                </div>
+                
+                <div id="viz-trend" class="glass-card viz-card viz-trend">
+                    <h3>Sentiment Trend Over Time</h3>
+                    <img id="img-trend" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Trend Graph">
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            Built with ❤️ — Comment Sentiment Analysis
+            <br>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">🌙 / ☀️</button>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
