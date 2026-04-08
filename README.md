@@ -12,12 +12,6 @@ A full-stack, end-to-end Machine Learning web application designed to analyze te
 
 ---
 
-## 📸 Interface Preview
-
-*(Insert your screenshots/GIFs of the web interface working here!)*
-
-> `![UI Preview](./assets/ui-preview.png)`
-
 ---
 
 ## ✨ Key Features
